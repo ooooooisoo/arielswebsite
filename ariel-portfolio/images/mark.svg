@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 295" fill="#E38FEE">
+  <path id="l" d="M0 19Q0 0 19 0H33Q52 0 52 19V167Q52 175 60 175Q72 175 72 190V208Q72 225 55 225Q0 225 0 170Z"/>
+  <use href="#l" x="79"/>
+  <rect x="175" y="251" width="233" height="42" rx="16"/>
+  <g transform="translate(496 148) rotate(45)">
+    <rect x="-95" y="-26" width="190" height="52" rx="16"/>
+    <rect x="-26" y="-95" width="52" height="190" rx="16"/>
+  </g>
+</svg>

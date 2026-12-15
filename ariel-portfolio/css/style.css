@@ -1,0 +1,468 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&display=swap");
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --pink: #E7A3F6;
+  --accent: #E38FEE;
+  --gray: #CCCCCC;
+  --paper: #FFFFFF;
+  --yellow: #ECFF00;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--yellow);
+  font: 400 clamp(14px, 1.5vw, 26px)/1.3 "IBM Plex Mono", "Courier New", monospace;
+}
+
+nav, footer { color: var(--gray); }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: clamp(18px, 2vw, 36px) 1.4% 0.35em 2.8%;
+}
+a { color: inherit; text-underline-offset: 0.16em; }
+nav a { text-decoration: none; }
+a:hover, a:focus-visible { color: var(--accent); text-decoration: underline; }
+footer { padding: 0.2em 4%; }
+
+main {
+  display: grid;
+  place-items: center;
+  background: var(--pink);
+  overflow: hidden;
+}
+
+/* Keep the lettering and artwork together on wide screens. */
+.art {
+  position: relative;
+  width: min(100%, 1800px, calc((100svh - 7vw) * 1.795));
+  aspect-ratio: 1511 / 840;
+  container-type: inline-size;
+}
+h1, p { margin: 0; font-weight: 400; }
+.art img, .art span, .art em, .art p { position: absolute; }
+.art h1 { font-size: 5.55cqw; line-height: 1; white-space: nowrap; }
+.hello { left: 5.5%; top: 23.5%; isolation: isolate; }
+.hello::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 1.95em;
+  aspect-ratio: 3 / 2;
+  left: max(-.72em, -3.3cqw);
+  top: -.98em;
+  background: url("../images/bow.svg") center / contain no-repeat;
+  transform: rotate(-13deg);
+  pointer-events: none;
+}
+em { left: 54.7%; top: 39%; }
+.name {
+  left: 31%;
+  top: 65.8%;
+  font: 400 5.55cqw/1 "Press Start 2P", monospace;
+}
+.mark { left: 12.7%; top: 43.7%; width: 38.4%; }
+.art p {
+  top: 50%;
+  left: 32.5%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: clamp(8px, 1.35cqw, max(12px, 1.1cqw));
+}
+.pointer {
+  width: 9.6%;
+  height: auto;
+  left: 84.8%;
+  top: 43%;
+  transform: rotate(-100deg);
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .art { aspect-ratio: 1 / 1; }
+  .art h1 { font-size: 8cqw; }
+  .hello { top: 14%; }
+  em { top: 30%; left: 57%; }
+  .mark { top: 43%; left: 7%; width: 58%; }
+  .art p { left: 37%; top: 48%; font-size: 1.8cqw; }
+  .pointer { top: 46%; left: 80%; width: 12%; }
+  .name { left: 14%; top: 64%; font-size: 8cqw; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  nav { padding: 1.5rem 4% 0.7rem; }
+  footer { padding-block: 0.7rem; }
+  .art { aspect-ratio: 2 / 3; }
+  .art h1 { font-size: 10.5cqw; }
+  .hello { top: 13%; }
+  em { left: 48%; top: 29%; }
+  .mark { width: 72%; left: 4%; top: 46%; }
+  .art p { left: 41%; top: 50%; font-size: 2.5cqw; }
+  .pointer { top: 47%; left: 78%; width: 15%; }
+  .name { left: 6%; top: 64%; font-size: 8.8cqw; }
+}
+@media (prefers-contrast: more) {
+  nav, footer, main { color: #333; }
+  a:hover, a:focus-visible { color: #333; }
+}
+@media (max-aspect-ratio: 6/5) {
+  .art { width: min(100%, 88svh); }
+}
+
+/* About */
+.about-page footer { font-size: clamp(14px, 1.425vw, 25px); }
+.profile {
+  position: relative;
+  width: min(100%, 1800px);
+  container-type: inline-size;
+}
+.profile-heading { position: relative; height: 23.25cqw; }
+.profile-heading .mark {
+  position: absolute;
+  left: 3%;
+  top: 2.2cqw;
+  width: 38.4%;
+}
+.profile-heading h1 {
+  position: absolute;
+  left: 18%;
+  top: 11.95cqw;
+  font: 400 5cqw/1 "Press Start 2P", monospace;
+}
+.profile-heading .pointer {
+  position: absolute;
+  left: 84%;
+  top: 8.1cqw;
+  width: 9.6%;
+}
+.profile-content {
+  display: grid;
+  grid-template-columns: 42.55cqw 37.7cqw;
+  align-items: center;
+  padding: 0 0 7.5cqw 14.55cqw;
+}
+.bio {
+  width: 34ch;
+  font-size: 1.46cqw;
+  line-height: 1.38;
+}
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about { position: relative; }
+.signature {
+  position: absolute;
+  left: 1.35%;
+  bottom: 1.35vw;
+  color: var(--gray);
+  font: 300 min(5.2cqw, 9.3cqh, 93.6px)/1 "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+/* Fit the composition into the space between navigation and email. */
+@media (min-width: 961px) {
+  .about-page { height: 100dvh; }
+  .about {
+    container-type: size;
+    grid-template-columns: 100%;
+  }
+  /* The heading, 3:2 photo and bottom space total 55.88% of the width. */
+  .profile { width: min(100%, 1800px, 178.8cqh); }
+}
+
+@media (max-width: 960px) {
+  .profile { max-width: 680px; padding-bottom: min(24vw, 164px); }
+  .profile-heading { height: 31cqw; }
+  .profile-heading .mark { top: 4cqw; width: 47%; }
+  .profile-heading h1 { left: 12%; top: 15.35cqw; font-size: 6.3cqw; }
+  .profile-heading .pointer { top: 8cqw; left: 84%; width: 12%; }
+  .profile-content { display: block; padding: 0; }
+  .bio {
+    width: 87%;
+    margin: 3cqw auto 5cqw;
+    font-size: clamp(15px, 3.6cqw, 19px);
+    line-height: 1.45;
+  }
+  .portrait { margin: 0 auto; width: 87%; }
+  .signature { left: 2vw; bottom: 2vw; font-size: min(8.5vw, 58px); }
+}
+@media (prefers-contrast: more) {
+  .signature { color: inherit; }
+}
+
+/* Project shortcuts */
+.project-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+.project-nav button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 1.25em;
+  height: 1.3em;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.project-nav button::before {
+  content: "";
+  display: inline-block;
+  width: .36em;
+  height: .36em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.2em) rotate(45deg);
+}
+.project-nav button[aria-expanded="true"]::before {
+  transform: rotate(225deg);
+  color: var(--accent);
+}
+.project-links {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  padding-top: .7em;
+  width: min(15rem, 90vw);
+  max-height: 72dvh;
+  overflow: auto;
+}
+.project-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  color: #533458;
+  border: 2px solid var(--accent);
+  padding: .75em 1em;
+  font-size: 1rem;
+}
+.project-links a + a { margin-top: .3rem; }
+.project-links a::after { content: "↗"; }
+.project-links a:is(:hover, :focus-visible) {
+  background: var(--yellow);
+  text-decoration: none;
+  outline-offset: -4px;
+}
+@media (pointer: coarse) {
+  .project-nav button { width: 40px; }
+  .project-nav button::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 42px;
+  }
+}
+
+/* Project index */
+.projects {
+  min-width: 0;
+  min-height: min-content;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: visible;
+  align-content: safe center;
+  padding: 4rem 6%;
+  gap: 3rem;
+}
+.projects h1 { font: 400 clamp(22px, 5vw, 64px)/1.2 "Press Start 2P", monospace; }
+.project-list {
+  width: min(100%, 1100px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 1.25rem;
+}
+.project-list a {
+  text-decoration: none;
+  background: var(--paper);
+  padding: 1.5rem;
+  color: #533458;
+  font-size: 1rem;
+  line-height: 1.55;
+  scroll-margin: 2rem;
+}
+.project-list h2 { font-size: 1.35rem; margin: 0 0 1rem; }
+.project-index {
+  padding-top: max(0px, min(7.5vw, 96px) - 4rem);
+  width: min(100%, 1100px);
+  display: grid;
+  gap: 3rem;
+  text-align: center;
+}
+.project-list a { text-align: left; }
+.project-list h2::after { content: " ↗"; float: right; }
+.project-list a:is(:hover, :focus-visible) {
+  background: var(--yellow);
+  box-shadow: 6px 6px var(--accent);
+}
+
+/* Each fragment opens one project in place of the overview. */
+.project-detail { display: none; }
+.projects:has(> #brand-design:target) { background-color: var(--accent); }
+.project-detail:target ~ .project-index { display: none; }
+.project-detail:target {
+  display: grid;
+  width: min(100%, 1180px);
+  gap: clamp(22px, 3vw, 44px);
+  scroll-margin-top: 12rem;
+  justify-items: start;
+}
+.project-detail h1 { font-size: clamp(18px, 5vw, 56px); }
+.project-detail a, .project-detail p { color: #533458; }
+.project-detail p { max-width: 52ch; line-height: 1.55; }
+.brand-gallery {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 30px);
+}
+.brand-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.brand-gallery img:nth-child(n+3) { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .brand-gallery { grid-template-columns: 1fr; }
+  .projects { padding: 2rem 5%; }
+}
+
+/* ACNE installation */
+.video-link {
+  background: var(--yellow);
+  padding: .65em 1em;
+  font-size: clamp(16px, 1.4vw, 21px);
+  text-decoration: none;
+}
+.video-link:is(:hover, :focus-visible) {
+  background: var(--paper);
+  text-decoration: underline;
+}
+.acne-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: clamp(14px, 2.5vw, 36px);
+}
+.acne-gallery img { display: block; width: 100%; height: auto; }
+.acne-cover { position: relative; }
+/* Extend the blank strip below the slide number over the label. */
+.acne-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 16%;
+  height: 12%;
+  background: url("../images/acne/1.jpg") right 14% / 625% 2000% no-repeat;
+  pointer-events: none;
+}
+
+/* Decorative bow behind the first letters of the overview title. */
+.project-index > h1 {
+  position: relative;
+  justify-self: center;
+  isolation: isolate;
+}
+.project-index > h1::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 2.65em;
+  height: 1.77em;
+  left: -1.42em;
+  top: -1.18em;
+  background: url("../images/bow.svg") center / contain no-repeat;
+  transform: rotate(-13deg);
+  pointer-events: none;
+}
+@media (max-width: 360px) {
+  .project-index > h1::before { left: -1.05em; }
+}
+
+/* Echo Curtain: installation, material details and exhibition views */
+#echo-curtain p { max-width: 65ch; }
+.echo-gallery {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 2vw, 28px);
+}
+.echo-gallery img {
+  grid-column: span 3;
+  width: 100%;
+  height: auto;
+}
+.echo-gallery img:nth-child(n+3):nth-child(-n+5) { grid-column: span 2; }
+@media (max-width: 640px) {
+  .echo-gallery { display: flex; flex-direction: column; }
+}
+.credited-title {
+  width: fit-content;
+  max-width: 100%;
+}
+.credited-title p {
+  margin-top: .35em;
+  text-align: right;
+  font-size: clamp(13px, 1.2vw, 19px);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .project-list { grid-template-columns: 1fr; }
+}
+.spring-poster {
+  width: min(100%, 595px);
+  height: auto;
+  justify-self: center;
+}
+.zodiac-gallery {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+}
+.zodiac-gallery img { width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .zodiac-gallery { grid-template-columns: 1fr; }
+  #zodiac h1 { font-size: 5vw; }
+}
+
+@media (min-width: 950px) {
+  .projects:not(:has(.project-detail:target)) {
+    align-content: start;
+    padding-top: 0;
+  }
+  .project-index {
+    --opening-space: max(7.5rem, calc(50svh - 3.4vw - 8.5rem));
+    padding-top: var(--opening-space);
+  }
+  .project-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-index { row-gap: 1.25rem; }
+  .project-index > h1 { margin-bottom: 1.75rem; }
+  .project-list + .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 641px) and (max-width: 949px) {
+  .project-list { display: contents; }
+  .project-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .project-index > h1 { grid-column: 1 / -1; margin-bottom: 1.75rem; }
+}
+@media (max-width: 640px) {
+  .project-list + .project-list { margin-top: -1.75rem; }
+}

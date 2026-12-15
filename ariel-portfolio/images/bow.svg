@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" fill="#fff" shape-rendering="crispEdges">
+  <g id="left">
+    <path fill-rule="evenodd" d="M1 7h1V4h1V3h1V2h1V1h4v1h2v1h1v1h1v1h1v1h1v1h1v1h-1v6h-2v1h-2v1H9v1H5v-1H3v-1H2v-2H1ZM2 8v4h1v2h1v1h2v1h2v-1h2v-1h2v-1h2V8h-1V6h-1V5h-1V4H9V3H8V2H6v1H5v1H4v1H3v3Z"/>
+    <path d="M8 7h2v1h2v1h2v2h-2v1h-2v1H8v-1h1v-1h2v-1h1V9h-2V8H8Z"/>
+    <path d="M14 13h2v1h-1v1h-1v1h-2v1h-1v1h-1v1H9v2h1v-1h1v-1h2v1h1v1h1v-3h1v-3h1v-1h1v2h-1v3h-1v4h-2v-1h-1v-1h-2v1H9v1H7v-4h1v-1h1v-2h2v-1h2v-1h1Z"/>
+  </g>
+  <use href="#left" transform="translate(36 0) scale(-1 1)"/>
+  <path fill-rule="evenodd" d="M14 8h1V7h1V6h4v1h1v1h1v5h-1v1h-1v1h-4v-1h-1v-1h-1ZM15 9v3h1v1h1v1h2v-1h1v-1h1V9h-1V8h-1V7h-2v1h-1v1Z"/>
+</svg>
